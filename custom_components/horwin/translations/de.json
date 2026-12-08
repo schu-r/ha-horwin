@@ -1,0 +1,61 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Horwin-Konto",
+        "description": "Melde dich mit denselben Zugangsdaten (E-Mail/Telefon und Passwort) wie in der Horwin-App an. Das Moped muss in der Horwin-App bereits mit diesem Konto verbunden sein (über die lange Nummer unter dem Sitz), bevor es hier hinzugefügt werden kann.",
+        "data": {
+          "username": "E-Mail oder Telefonnummer",
+          "password": "Passwort",
+          "region": "Region"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut bei Horwin anmelden",
+        "data": {
+          "password": "Passwort"
+        }
+      },
+      "captcha": {
+        "title": "Einmalige Geräteverifizierung von Horwin lösen",
+        "description": "Horwin verlangt für ein neues Gerät eine einmalige Puzzle-Verifizierung. Öffne den Link unten direkt (nicht über einen Reverse-Proxy) – dort gibt es einen echten Schieberegler, mit dem du das Teil in die Lücke schieben kannst. Er zeigt dir direkt die Zahl an, die du unten einträgst.\n\n<a href=\"{solver_url}\" target=\"_blank\" rel=\"noopener\">Puzzle-Löser öffnen</a>",
+        "data": {
+          "gap_x": "Position der Lücke (Pixel von links)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Benutzername oder Passwort ungültig",
+      "cannot_connect": "Horwin-Cloud konnte nicht erreicht werden",
+      "captcha_incorrect": "Das war nicht nah genug dran. Ein neues Puzzle wurde erzeugt – bitte nochmal versuchen"
+    },
+    "abort": {
+      "already_configured": "Dieses Horwin-Konto ist bereits eingerichtet",
+      "reauth_successful": "Erneute Anmeldung erfolgreich"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": { "name": "Akku" },
+      "range": { "name": "Reichweite" },
+      "today_distance": { "name": "Strecke heute" },
+      "drive_status": { "name": "Fahrstatus" },
+      "seat_status": { "name": "Sitzbox-Status" }
+    },
+    "binary_sensor": {
+      "charging": { "name": "Lädt" },
+      "power_on": { "name": "Eingeschaltet" }
+    },
+    "device_tracker": {
+      "location": { "name": "Standort" }
+    },
+    "switch": {
+      "power": { "name": "Ein/Aus" },
+      "seat_lock": { "name": "Sitzbox-Verriegelung" }
+    },
+    "button": {
+      "horn": { "name": "Hupe" },
+      "flash_lights": { "name": "Lichthupe" }
+    }
+  }
+}

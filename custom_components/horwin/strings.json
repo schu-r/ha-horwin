@@ -1,0 +1,61 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Horwin account",
+        "description": "Log in with the same email/phone and password you use in the Horwin app. Your moped must already be bound to this account in the Horwin app (using the long number under the seat) before adding it here.",
+        "data": {
+          "username": "Email or phone number",
+          "password": "Password",
+          "region": "Region"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate with Horwin",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "captcha": {
+        "title": "Solve Horwin's one-time device verification",
+        "description": "Horwin requires a one-time puzzle solve for a new device. Open the link below directly (not through a reverse proxy) - it has an actual slider to drag the piece into the gap, and shows you the number to enter below.\n\n<a href=\"{solver_url}\" target=\"_blank\" rel=\"noopener\">Open the puzzle solver</a>",
+        "data": {
+          "gap_x": "Gap position (pixels from the left)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid username or password",
+      "cannot_connect": "Could not reach the Horwin cloud service",
+      "captcha_incorrect": "That position wasn't close enough. A new puzzle was generated - try again"
+    },
+    "abort": {
+      "already_configured": "This Horwin account is already configured",
+      "reauth_successful": "Re-authentication was successful"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": { "name": "Battery" },
+      "range": { "name": "Range" },
+      "today_distance": { "name": "Distance today" },
+      "drive_status": { "name": "Drive status" },
+      "seat_status": { "name": "Seat status" }
+    },
+    "binary_sensor": {
+      "charging": { "name": "Charging" },
+      "power_on": { "name": "Power on" }
+    },
+    "device_tracker": {
+      "location": { "name": "Location" }
+    },
+    "switch": {
+      "power": { "name": "Power / Lock" },
+      "seat_lock": { "name": "Seat lock" }
+    },
+    "button": {
+      "horn": { "name": "Horn" },
+      "flash_lights": { "name": "Flash lights" }
+    }
+  }
+}
