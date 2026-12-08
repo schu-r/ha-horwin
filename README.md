@@ -1,128 +1,120 @@
-# Horwin – Home Assistant Integration (inoffiziell)
+# Horwin – Home Assistant Integration (unofficial)
 
-Diese inoffizielle Home-Assistant-Integration liest die Fahrzeugdaten eines
-**Horwin SK1** (und vermutlich weiterer Horwin-E-Mopeds/-Motorräder) über die
-Horwin-Cloud-API aus – derselben API, die auch die offizielle "Horwin"-App
-verwendet.
+This unofficial Home Assistant integration reads vehicle data for a
+**Horwin SK1** (and likely other Horwin e-mopeds/motorcycles) from Horwin's
+cloud API – the same API the official "Horwin" app uses.
 
-Sie wurde durch Analyse der offiziellen Android-App (v2.0.6) erstellt, um die
-eigenen Fahrzeugdaten in der privaten Home-Assistant-Instanz sichtbar zu
-machen. Es handelt sich um kein offizielles Horwin-Produkt und steht in
-keiner Verbindung zu Horwin.
+It was built by analyzing the official Android app (v2.0.6) to make your own
+vehicle data visible in your private Home Assistant instance. This is not an
+official Horwin product and has no connection to Horwin.
 
 > [!IMPORTANT]
-> **Dies ist ein reines KI-Reverse-Engineering-Projekt.** Der komplette Code
-> dieser Integration – inklusive der Analyse des Netzwerkprotokolls der
-> offiziellen App (Login-Verschlüsselung, Request-Signierung,
-> Steuerbefehls-Verschlüsselung) – wurde von [Claude](https://claude.com)
-> (Anthropic) erstellt, auf Basis einer Dekompilierung der offiziellen
-> Horwin-App durch den Repo-Besitzer. Es gab keine Dokumentation oder
-> Mitwirkung von Horwin. Entsprechend: **keine Garantie auf Korrektheit oder
-> Funktionsfähigkeit**, Nutzung auf eigene Verantwortung, und Vorsicht bei
-> der Weitergabe von Zugangsdaten/Fahrzeugsteuerung an ein nicht von Horwin
-> geprüftes Stück Software.
+> **This is a pure AI reverse-engineering project.** The entire code of this
+> integration – including the analysis of the official app's network
+> protocol (login encryption, request signing, control-command encryption) –
+> was written by [Claude](https://claude.com) (Anthropic), based on a
+> decompilation of the official Horwin app performed by the repo owner.
+> There was no documentation from or involvement by Horwin. Accordingly:
+> **no guarantee of correctness or functionality**, use at your own risk, and
+> be cautious about handing credentials/vehicle control to a piece of
+> software that Horwin has not reviewed.
 >
-> **Funktioniert nur bei direktem Zugriff auf Home Assistant, nicht hinter
-> einem Reverse-Proxy** (z. B. nginx) mit Unterpfad. Der einmalige
-> Geräte-Captcha-Schritt bei der Einrichtung liefert eine eigene kleine
-> HTML-Seite über einen root-relativen Pfad (`/api/horwin/...`) aus – unter
-> einem Proxy-Unterpfad (z. B. `https://domain.tld/homeassistant/...`)
-> bricht dieser Pfad. Für die Ersteinrichtung also direkt auf die
-> HA-Adresse (z. B. `http://homeassistant.local:8123`) zugreifen; danach
-> läuft der normale Betrieb (Sensoren, Steuerung) auch über einen Proxy
-> völlig normal weiter.
+> **Only works with direct access to Home Assistant, not behind a
+> reverse proxy** (e.g. nginx) with a subpath. The one-time device captcha
+> step during setup serves a small, self-contained HTML page via a
+> root-relative path (`/api/horwin/...`) – under a proxy subpath (e.g.
+> `https://domain.tld/homeassistant/...`) this path breaks. So access Home
+> Assistant directly for the initial setup (e.g.
+> `http://homeassistant.local:8123`); normal operation (sensors, control)
+> afterwards works fine through a proxy too.
 
-## Voraussetzungen
+## Prerequisites
 
-1. **Das Moped muss bereits in der offiziellen Horwin-App mit deinem Konto
-   verbunden sein.** Dazu brauchst du die lange Fahrgestellnummer (VIN)
-   unter dem Sitz – das ist genau der Schritt, den du eingangs erwähnt hast.
-   Diese Bindung muss einmalig in der App erfolgen; die Home-Assistant-
-   Integration selbst braucht die VIN **nicht**, sondern fragt nach dem
-   Login einfach alle an deinem Konto hängenden Fahrzeuge ab.
-2. Ein Horwin-App-Konto (E-Mail/Telefonnummer + Passwort).
-3. Home Assistant 2024.4 oder neuer.
+1. **The moped must already be bound to your account in the official Horwin
+   app.** This requires the long VIN printed under the seat. This binding
+   has to happen once in the app; the Home Assistant integration itself does
+   **not** need the VIN – after login it simply fetches every vehicle bound
+   to your account.
+2. A Horwin app account (email/phone number + password).
+3. Home Assistant 2024.4 or newer.
 
-## Installation über HACS
+## Installation via HACS
 
-1. HACS öffnen → "Integrationen" → Menü (⋮) → "Benutzerdefinierte
-   Repositories".
-2. `https://github.com/schu-r/ha-horwin` eintragen, Kategorie "Integration"
-   wählen.
-3. "Horwin" installieren und Home Assistant neu starten.
+1. Open HACS → "Integrations" → menu (⋮) → "Custom repositories".
+2. Add `https://github.com/schu-r/ha-horwin`, category "Integration".
+3. Install "Horwin" and restart Home Assistant.
 
-### Manuelle Installation (einfachste Alternative, kein GitHub nötig)
+### Manual installation (simplest alternative, no GitHub needed)
 
-Den Ordner `custom_components/horwin` einfach direkt in das
-`custom_components`-Verzeichnis deiner Home-Assistant-Konfiguration kopieren
-und Home Assistant neu starten. Das funktioniert genauso gut wie über HACS,
-nur ohne automatische Update-Benachrichtigungen.
+Copy the `custom_components/horwin` folder directly into the
+`custom_components` directory of your Home Assistant configuration and
+restart Home Assistant. This works exactly as well as installing via HACS,
+just without automatic update notifications.
 
-## Einrichtung
+## Setup
 
-Einstellungen → Geräte & Dienste → Integration hinzufügen → "Horwin" suchen.
-Anmeldedaten (E-Mail/Telefon + Passwort) eingeben und die Region wählen
-(Standard: EU). Danach werden alle an deinem Konto gebundenen Fahrzeuge
-automatisch als Geräte angelegt.
+Settings → Devices & services → Add integration → search for "Horwin".
+Enter your credentials (email/phone + password) and pick the region
+(default: EU). Every vehicle bound to your account is then added
+automatically as a device.
 
 ## Logo
 
-Das Horwin-App-Icon ist unter `custom_components/horwin/brand/` hinterlegt und
-wird ab Home Assistant 2026.3 automatisch als Icon der Integration (z. B.
-unter Einstellungen → Geräte & Dienste) angezeigt – ohne Eintrag im
-zentralen `home-assistant/brands`-Repo. Auf älteren HA-Versionen wird
-stattdessen das generische Platzhalter-Icon angezeigt, das ist unkritisch.
-`icon.png`/`logo.png` im Repo-Root dienen zusätzlich der Anzeige in der
-HACS-Store-Übersicht.
+The Horwin app icon lives under `custom_components/horwin/brand/` and is
+shown automatically as the integration's icon (e.g. under Settings → Devices
+& services) starting with Home Assistant 2026.3 – without needing an entry
+in the central `home-assistant/brands` repo. On older HA versions the
+generic placeholder icon is shown instead, which is harmless. `icon.png` /
+`logo.png` in the repo root are additionally used for the HACS store
+listing.
 
-## Was wird angelegt?
+## What gets created?
 
-Pro Fahrzeug:
+Per vehicle:
 
-| Entität | Typ | Beschreibung |
+| Entity | Type | Description |
 |---|---|---|
-| Akku | Sensor | Ladestand in % |
-| Reichweite | Sensor | Geschätzte Restreichweite in km |
-| Lädt | Binärsensor | Ob das Fahrzeug aktuell lädt |
-| Eingeschaltet | Binärsensor | Haupt-Power-Status |
-| Standort | device_tracker | Letzte bekannte GPS-Position |
-| Ein/Aus | Switch | Hauptschalter (Motor/Verriegelung) |
-| Sitzbox-Verriegelung | Switch | Sitzbox ver-/entriegeln (Status wird aus der API gelesen) |
-| Hupe | Button | Hupt einmal |
-| Lichthupe | Button | Blinkt mit dem Licht |
-| Strecke heute / Fahrstatus / Sitzbox-Status | Sensor (deaktiviert) | Zusätzliche Diagnosedaten, standardmäßig deaktiviert |
+| Battery | Sensor | State of charge in % |
+| Range | Sensor | Estimated remaining range in km |
+| Charging | Binary sensor | Whether the vehicle is currently charging |
+| Power on | Binary sensor | Main power status |
+| Location | device_tracker | Last known GPS position |
+| Power / Lock | Switch | Main power/lock toggle |
+| Seat lock | Switch | Lock/unlock the seat box |
+| Horn | Button | Honks once |
+| Flash lights | Button | Flashes the lights |
+| Distance today / Drive status / Seat status | Sensor (disabled) | Extra diagnostic data, disabled by default |
 
-Die Daten werden alle 2 Minuten abgefragt (`cloud_polling`).
+Data is polled every 2 minutes (`cloud_polling`).
 
-## Wie funktioniert das technisch?
+## How does this work technically?
 
-Die App kommuniziert ausschließlich mit Horwins Cloud-Gateway
-(`fdt-gateway-customer-eu.horwincloud.com`), nicht direkt per Bluetooth mit
-dem Fahrzeug. Jede Anfrage wird mit einem HMAC-ähnlichen SHA-256-Verfahren
-signiert, der Login erfolgt mit RSA-verschlüsseltem Passwort, und
-Steuerbefehle (Hupe, Verriegelung, …) werden zusätzlich AES-verschlüsselt an
-die API gesendet. Diese Integration bildet exakt dieses Verfahren nach, so
-wie es auch einige bekannte inoffizielle Fahrzeug-Integrationen (z. B. für
-andere E-Fahrzeug-/Scooter-Marken) in der Home-Assistant-Community tun.
+The app talks exclusively to Horwin's cloud gateway
+(`fdt-gateway-customer-eu.horwincloud.com`), not directly to the vehicle over
+Bluetooth. Every request is signed with an HMAC-like SHA-256 scheme, login
+uses an RSA-encrypted password, and control commands (horn, lock, …) are
+additionally AES-encrypted before being sent to the API. This integration
+replicates that exact scheme, the same way a number of well-known unofficial
+vehicle integrations (e.g. for other EV/scooter brands) do in the Home
+Assistant community.
 
-## Bekannte Einschränkungen
+## Known limitations
 
-- **Inoffiziell:** Ändert Horwin die API, kann die Integration ohne
-  Vorwarnung aufhören zu funktionieren.
-- **Captcha-Schutz beim Login (einmalig pro Gerät):** Meldet sich ein
-  bislang unbekanntes `device_uid` zum ersten Mal an, verlangt Horwins
-  Backend ein Puzzle-Captcha ("Graphical captcha"). Die Integration
-  erzeugt beim Einrichten eine feste `device_uid` und speichert sie dauerhaft
-  im Config-Entry, sodass dieser Schritt wirklich nur einmal nötig ist. Der
-  Dialog verlinkt dafür einen "Puzzle-Löser" mit echtem Schieberegler – siehe
-  den Proxy-Hinweis ganz oben, warum dieser Link direkt (nicht über einen
-  Reverse-Proxy) geöffnet werden muss.
-- Getestet wurde die Logik der Verschlüsselung/Signierung isoliert
-  (Unit-Checks); die Feldzuordnung für Akku/Reichweite/Standort wurde gegen
-  echte Live-Daten abgeglichen und korrigiert. Bei weiteren Abweichungen zur
-  App bitte die Log-Ausgabe (Einstellungen → System → Protokolle) prüfen.
+- **Unofficial:** if Horwin changes their API, this integration can stop
+  working without warning.
+- **Captcha protection on login (one-time per device):** the first time an
+  unknown `device_uid` logs in, Horwin's backend demands a puzzle captcha
+  ("graphical captcha"). The integration generates a fixed `device_uid` on
+  setup and stores it permanently in the config entry, so this step is
+  really only needed once. The dialog links to a "puzzle solver" with an
+  actual slider for this – see the proxy note above for why this link must
+  be opened directly (not through a reverse proxy).
+- The encryption/signing logic was tested in isolation (unit checks); the
+  field mapping for battery/range/location was cross-checked against real
+  live data and corrected. If you spot further discrepancies with the app,
+  please check the log output (Settings → System → Logs).
 
-## Haftungsausschluss
+## Disclaimer
 
-Diese Integration ist ein privates, inoffizielles Projekt. Nutzung auf
-eigene Verantwortung und nur für Fahrzeuge/Konten, die dir gehören.
+This integration is a private, unofficial project. Use at your own risk, and
+only for vehicles/accounts that belong to you.
