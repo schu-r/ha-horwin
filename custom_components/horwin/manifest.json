@@ -1,8 +1,10 @@
 {
   "domain": "horwin",
   "name": "Horwin",
+  "categories": ["vehicles_transport.bikes_scooters"],
   "codeowners": ["@schu-r"],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "documentation": "https://github.com/schu-r/ha-horwin",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
