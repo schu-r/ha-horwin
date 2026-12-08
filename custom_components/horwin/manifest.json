@@ -7,6 +7,6 @@
   "integration_type": "hub",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/schu-r/ha-horwin/issues",
-  "requirements": ["cryptography>=42.0.0"],
+  "requirements": [],
   "version": "0.1.0"
 }

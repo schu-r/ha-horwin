@@ -18,7 +18,7 @@
       },
       "captcha": {
         "title": "Solve Horwin's one-time device verification",
-        "description": "Horwin requires a one-time puzzle solve for a new device. Open the link below directly (not through a reverse proxy) - it has an actual slider to drag the piece into the gap, and shows you the number to enter below.\n\n<a href=\"{solver_url}\" target=\"_blank\" rel=\"noopener\">Open the puzzle solver</a>",
+        "description": "Horwin requires a one-time puzzle solve for a new device. Open the link below with Ctrl+click / Cmd+click (or middle-click) so it opens in a new tab - opening it in this same tab will close this dialog. Access it directly, not through a reverse proxy. It has an actual slider to drag the piece into the gap, and shows you the number to enter below.\n\n[Open the puzzle solver]({solver_url})",
         "data": {
           "gap_x": "Gap position (pixels from the left)"
         }

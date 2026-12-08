@@ -18,7 +18,7 @@
       },
       "captcha": {
         "title": "Einmalige Geräteverifizierung von Horwin lösen",
-        "description": "Horwin verlangt für ein neues Gerät eine einmalige Puzzle-Verifizierung. Öffne den Link unten direkt (nicht über einen Reverse-Proxy) – dort gibt es einen echten Schieberegler, mit dem du das Teil in die Lücke schieben kannst. Er zeigt dir direkt die Zahl an, die du unten einträgst.\n\n<a href=\"{solver_url}\" target=\"_blank\" rel=\"noopener\">Puzzle-Löser öffnen</a>",
+        "description": "Horwin verlangt für ein neues Gerät eine einmalige Puzzle-Verifizierung. Öffne den Link unten mit Strg-Klick / Cmd-Klick (oder Mittelklick), damit er in einem neuen Tab aufgeht – im selben Tab geöffnet schließt sich dieser Dialog. Greife direkt zu, nicht über einen Reverse-Proxy. Dort gibt es einen echten Schieberegler, der dir die einzutragende Zahl anzeigt.\n\n[Puzzle-Löser öffnen]({solver_url})",
         "data": {
           "gap_x": "Position der Lücke (Pixel von links)"
         }
